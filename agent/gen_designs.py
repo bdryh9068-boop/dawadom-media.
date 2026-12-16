@@ -18,10 +18,14 @@ def post_html(p):
 *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1350px;position:relative;direction:rtl;font-family:'IBM Plex Sans Arabic'}}
 .k{{font-family:'Reem Kufi';font-weight:700}}.n{{font-family:'Amiri'}}
 </style></head><body><img src="base_post.jpg" style="position:absolute;inset:0;width:1080px;height:1350px">
-<div style="position:absolute;left:80px;right:80px;top:430px">
+{lic(p)}<div style="position:absolute;left:80px;right:80px;top:430px">
 <div style="width:100%;min-height:510px;background:#fff;border-radius:28px;padding:0 42px 46px 42px;display:flex;flex-direction:column;gap:18px">
 <div style="align-self:flex-start;margin-right:-30px;background:#949C9E;color:#fff;font-size:36px;padding:8px 30px;margin-top:12px">{tag}</div>
 {inner}</div></div></body></html>'''
+def lic(p):
+    # رقم ترخيص مختلف لمنشور بعينه (رحلات العمرة 20615)
+    if not p.get('lic'): return ''
+    return f'<div style="position:absolute;left:40px;top:168px;width:140px;height:46px;background:rgb(234,238,241);font-family:\'IBM Plex Sans Arabic\';font-weight:700;font-size:34px;color:#193D5D;line-height:46px;text-align:left;padding-left:10px">{p["lic"]}</div>'
 def pillars():
     xs=[83,197,312,426,540,655,769,884,998];tops=[1100,980,930,980,930,930,980,930,1100]
     return ''.join(f'<div style="position:absolute;left:{x-37}px;top:{t}px;width:75px;height:{1750-t}px;border-radius:38px;background:#164B51"></div>' for x,t in zip(xs,tops))
